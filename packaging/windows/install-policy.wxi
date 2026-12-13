@@ -76,10 +76,15 @@
     </Dialog>
   </UI>
   <InstallUISequence>
+    <DisableRollback Before="CostInitialize" />
     <Show Dialog="CraftScopeDlg" After="CraftPreferMachineScope" Condition="NOT Installed AND NOT REMOVE AND UILevel = 5" />
     <!-- Related-product discovery runs once, so full UI must choose its context first. -->
     <FindRelatedProducts After="CraftScopeDlg" />
     <Show Dialog="PhotoXiInstallDirDlg" After="MigrateFeatureStates" Condition="NOT Installed" />
     <Show Dialog="override WelcomeDlg" Before="ProgressDlg" Condition="Installed AND PATCH" />
   </InstallUISequence>
+  <!-- Apply the package policy before costing for silent and elevated sessions as well. -->
+  <InstallExecuteSequence>
+    <DisableRollback Before="CostInitialize" />
+  </InstallExecuteSequence>
 </Include>

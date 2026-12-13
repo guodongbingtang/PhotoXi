@@ -7,6 +7,9 @@ checks and directory costing. An update uses the existing context's remembered e
 chosen folder reaches the elevated installer. Silent machine updates pass `ALLUSERS=1`.
 A cross-context copy is refused; changing context means uninstalling the old copy first.
 
+The PhotoXi MSI disables rollback before disk costing in both its wizard and execute
+sequences. The installer reports insufficient space based on the installation itself.
+
 App registration follows the selected context. Existing optional shortcuts and file-handler
 choices stay app-owned. A normal uninstall removes the PhotoXi-owned `%APPDATA%\Photocraft`,
 `%LOCALAPPDATA%\Photocraft` and installed `PhotoCraftData` folders recursively. A major upgrade

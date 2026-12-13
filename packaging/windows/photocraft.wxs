@@ -19,6 +19,8 @@
     <Property Id="ARPURLUPDATEINFO" Value="https://getartcraft.com/apps/photocraft" />
     <Property Id="ARPHELPLINK" Value="https://discord.gg/artcraft" />
     <Property Id="CREATE_DESKTOP_SHORTCUT" Value="1" Secure="yes" />
+    <!-- The stock maintenance dialogs also use this value for their disk-space routing. -->
+    <Property Id="PROMPTROLLBACKCOST" Value="D" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="CraftSuiteFolder" Name="ArtCraft">
@@ -41,7 +43,7 @@
     <UI>
       <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchPhotocraft" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
 
-      <!-- Commit and validate the path before either install button runs the WixUI disk checks. -->
+      <!-- Check installation space after committing and validating the chosen path. -->
       <?foreach InstallControl in Install;InstallUser ?>
       <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="SetTargetPath" Value="[WIXUI_INSTALLDIR]" Order="1" />
       <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="DoAction" Value="WixUIValidatePath_$(sys.BUILDARCHSHORT)" Order="2"
@@ -49,15 +51,9 @@
       <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="SpawnDialog" Value="InvalidDirDlg" Order="3"
                Condition="NOT WIXUI_DONTVALIDATEPATH AND WIXUI_INSTALLDIR_VALID &lt;&gt; &quot;1&quot;" />
       <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="EndDialog" Value="Return" Order="4"
-               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfDiskSpace &lt;&gt; 1" />
-      <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="SpawnDialog" Value="OutOfRbDiskDlg" Order="5"
-               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfDiskSpace = 1 AND OutOfNoRbDiskSpace = 0 AND (PROMPTROLLBACKCOST = &quot;P&quot; OR NOT PROMPTROLLBACKCOST)" />
-      <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="EndDialog" Value="Return" Order="6"
-               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfDiskSpace = 1 AND OutOfNoRbDiskSpace = 0 AND PROMPTROLLBACKCOST = &quot;D&quot;" />
-      <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="EnableRollback" Value="False" Order="7"
-               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfDiskSpace = 1 AND OutOfNoRbDiskSpace = 0 AND PROMPTROLLBACKCOST = &quot;D&quot;" />
-      <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="SpawnDialog" Value="OutOfDiskDlg" Order="8"
-               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfDiskSpace = 1 AND (OutOfNoRbDiskSpace = 1 OR PROMPTROLLBACKCOST = &quot;F&quot;)" />
+               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfNoRbDiskSpace &lt;&gt; 1" />
+      <Publish Dialog="PhotoXiInstallDirDlg" Control="$(var.InstallControl)" Event="SpawnDialog" Value="OutOfDiskDlg" Order="5"
+               Condition="(WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID = &quot;1&quot;) AND OutOfNoRbDiskSpace = 1" />
       <?endforeach?>
 
       <Dialog Id="PhotoXiInstallDirDlg" Width="370" Height="270" Title="!(loc.CraftSetupTitle)" NoMinimize="yes">

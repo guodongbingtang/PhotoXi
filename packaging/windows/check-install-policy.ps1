@@ -483,27 +483,39 @@ try {
       })
       if ($matching.Count -ne 1) { throw "The location page's $($route[0]) button lost $($route[1]) at order $($route[3])." }
     }
+    foreach ($sequence in @($ui, $executeSequence)) {
+      if (-not $sequence.ContainsKey('DisableRollback') -or $sequence['DisableRollback'] -ge $sequence['CostInitialize']) {
+        throw 'The package must disable rollback before costing in both installer sequences.'
+      }
+    }
+    if ($properties['PROMPTROLLBACKCOST'] -ne 'D') { throw 'Maintenance must skip the rollback-space prompt.' }
+    Set-SessionProperty $session 'PROMPTROLLBACKCOST' $properties['PROMPTROLLBACKCOST']
+    Set-SessionProperty $session 'OutOfDiskSpace' '1'
+    Set-SessionProperty $session 'OutOfNoRbDiskSpace' '0'
+    $rollbackPrompts = @(Read-Rows $database 'SELECT `Condition` FROM `ControlEvent` WHERE `Event` = ''SpawnDialog'' AND `Argument` = ''OutOfRbDiskDlg''' 1)
+    if (@($rollbackPrompts | Where-Object { $session.EvaluateCondition($_[0]) -eq 1 }).Count) {
+      throw 'The rollback-space dialog must stay closed when there is enough installation space.'
+    }
+
     Set-SessionProperty $session 'Installed' ''
     Set-SessionProperty $session 'PATCH' ''
-    $finishEvents = @($locationEvents | Where-Object { $_[0] -eq 'InstallUser' -and [int]$_[3] -ge 3 })
-    foreach ($case in @(
-      @('0', '0', '', 'EndDialog|Return'),
-      @('1', '0', '', 'SpawnDialog|OutOfRbDiskDlg'),
-      @('1', '0', 'P', 'SpawnDialog|OutOfRbDiskDlg'),
-      @('1', '0', 'D', 'EndDialog|Return;EnableRollback|False'),
-      @('1', '0', 'F', 'SpawnDialog|OutOfDiskDlg'),
-      @('1', '1', '', 'SpawnDialog|OutOfDiskDlg')
-    )) {
-      Set-SessionProperty $session 'OutOfDiskSpace' $case[0]
-      Set-SessionProperty $session 'OutOfNoRbDiskSpace' $case[1]
-      Set-SessionProperty $session 'PROMPTROLLBACKCOST' $case[2]
-      foreach ($path in @(@('1', '', $case[3]), @('0', '', 'SpawnDialog|InvalidDirDlg'), @('0', '1', $case[3]))) {
-        Set-SessionProperty $session 'WIXUI_INSTALLDIR_VALID' $path[0]
-        Set-SessionProperty $session 'WIXUI_DONTVALIDATEPATH' $path[1]
-        $active = @($finishEvents | Where-Object { $session.EvaluateCondition($_[4]) -eq 1 } |
-          ForEach-Object { "$($_[1])|$($_[2])" })
-        if (($active -join ';') -ne $path[2]) {
-          throw "Expected $($path[2]) after folder validation and disk costing, got $($active -join ';')."
+    foreach ($button in @('Install', 'InstallUser')) {
+      $finishEvents = @($locationEvents | Where-Object { $_[0] -eq $button -and [int]$_[3] -ge 3 })
+      foreach ($case in @(
+        @('0', '0', 'EndDialog|Return'),
+        @('1', '0', 'EndDialog|Return'),
+        @('1', '1', 'SpawnDialog|OutOfDiskDlg')
+      )) {
+        Set-SessionProperty $session 'OutOfDiskSpace' $case[0]
+        Set-SessionProperty $session 'OutOfNoRbDiskSpace' $case[1]
+        foreach ($path in @(@('1', '', $case[2]), @('0', '', 'SpawnDialog|InvalidDirDlg'), @('0', '1', $case[2]))) {
+          Set-SessionProperty $session 'WIXUI_INSTALLDIR_VALID' $path[0]
+          Set-SessionProperty $session 'WIXUI_DONTVALIDATEPATH' $path[1]
+          $active = @($finishEvents | Where-Object { $session.EvaluateCondition($_[4]) -eq 1 } |
+            ForEach-Object { "$($_[1])|$($_[2])" })
+          if (($active -join ';') -ne $path[2]) {
+            throw "Expected $($path[2]) from $button after folder validation and disk costing, got $($active -join ';')."
+          }
         }
       }
     }
