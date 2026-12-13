@@ -4,11 +4,11 @@
 
 <h1 align="center">PhotoXi</h1>
 
-PhotoXi 是专用于 Windows 的简体中文版开源图像编辑器，使用 Rust 编写。提供桌面编辑器和可独立运行的命令行工具，支持分层图像编辑和批量出图。
+PhotoXi 基于 PhotoCraft 0.24.6 二次开发，是专用于 Windows 的简体中文版开源图像编辑器，使用 Rust 编写。提供桌面编辑器和可独立运行的命令行工具，支持分层图像编辑和批量出图。[PhotoCraft 原仓库](https://github.com/storytold/photocraft)
 
 ## 主要功能
 
-- 打开、编辑和保存分层 PSD，支持文字、蒙版、调整图层、智能对象和图层样式。
+- 打开、编辑和保存分层 PSD，支持文字、蒙版、调整图层、智能对象和图层样式，效果还原接近原生图层。
 - 导入 ibisPaint（`.ipv`）和 Procreate（`.procreate`）文档，保留可读取的图层供编辑。
 - 在时间轴查看 PSD 帧动画和 GIF 的帧，支持导出动画 GIF。
 - 使用 `photoxi-cli.exe` 转换文件、执行编辑命令和批量出图。
@@ -31,10 +31,6 @@ cargo build --locked --bin photoxi-cli
 ```
 
 [Windows 构建与命令](docs/windows-only.md) · [安装包构建](docs/releasing.md)
-
-## 社区
-
-企鹅交流群 869804644
 
 ## 许可证
 
