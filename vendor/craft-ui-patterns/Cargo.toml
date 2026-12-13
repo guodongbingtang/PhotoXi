@@ -1,0 +1,36 @@
+[package]
+name = "craft-ui-patterns"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/storytold/craft-libs"
+rust-version = "1.95"
+description = "Pinned Craft dialog and preferences patterns with PhotoXi's preferences layout"
+
+[lib]
+test = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+default = []
+suite = ["testing", "craft-ui-panels/suite"]
+testing = ["craft-ui-panels/testing"]
+
+[dependencies]
+craft-ui-panels = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["egui"] }
+craft-platform = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["diagnostics"] }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-ui-macros = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["collate"] }
+craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", version = "=0.1.0", default-features = false }
+egui = { version = "0.37", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+toml_edit = { version = "0.25", features = ["serde"] }
+zeroize = "1.9"

@@ -1,0 +1,12 @@
+PhotoXi app icon (`photoxi-source.png`, supplied as `56.png`, and its derived files in this directory:
+`photocraft-128.png`, `photocraft-256.png`, `photocraft-1024.png`, `photocraft.ico` and `photocraft.svg`).
+
+The source image was supplied by the project owner for use in PhotoXi. No third-party material is
+intentionally included. It is licensed like the rest of PhotoCraft, under either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.
+
+Regenerate the derived files with `packaging/icons.ps1`.

@@ -1,0 +1,9 @@
+{
+  "all": {
+    "size.dock.column": 290,
+    "space.pad.dialog": 18,
+    "size.dialog.button": 84,
+    "size.dialog.button_height": 30
+  },
+  "compact": { "typography.label.size": 12, "typography.mono.size": 12 }
+}

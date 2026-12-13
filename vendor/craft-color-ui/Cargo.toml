@@ -1,0 +1,38 @@
+[package]
+name = "craft-color-ui"
+description = "Colour for Craft apps: the colour picker, wells, swatch tables, ramps and the hex field."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/storytold/craft-libs"
+autotests = false
+
+[lib]
+test = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+suite = ["screen-testing", "craft-ui/suite", "drawingml"]
+default = []
+drawingml = ["ui", "dep:craft-drawingml"]
+ui = ["dep:craft-behavior", "dep:craft-keymap", "dep:craft-ui", "dep:egui", "dep:craft-settings", "dep:craft-window", "craft-platform/screen", "dep:serde_json"]
+screen-testing = ["ui", "craft-ui/testing"]
+
+[dependencies]
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-cms = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-drawingml = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-platform = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-settings = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-window = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+egui = { version = "0.37", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }

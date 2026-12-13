@@ -1,0 +1,34 @@
+[package]
+name = "craft-ui-widgets"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/storytold/craft-libs"
+rust-version = "1.95"
+description = "Shared Craft UI components with PhotoXi's thumbnail-to-label spacing"
+
+[lib]
+test = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+default = []
+suite = ["testing", "craft-ui-contract/suite"]
+testing = ["craft-ui-contract/testing"]
+
+[dependencies]
+craft-ui-contract = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["egui"] }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-ui-macros = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+egui = { version = "0.37", default-features = false }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["collate"] }
+smallvec = "1"
+serde = { version = "1", features = ["derive"] }
+craft-svg = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", features = ["draw"] }
+log = "0.4"
+unicode-segmentation = "1.13"

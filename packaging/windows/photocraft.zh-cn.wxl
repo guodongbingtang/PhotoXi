@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="zh-CN" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="CraftSetupTitle" Value="[ProductName] 安装" />
+  <String Id="CraftScopeText" Value="选择哪些用户可以使用 PhotoXi。覆盖升级默认沿用现有安装目录。" />
+  <String Id="CraftScopeUser" Value="仅为我安装（不需要管理员权限）" />
+  <String Id="CraftScopeMachine" Value="为这台电脑的所有用户安装（需要管理员权限）" />
+  <String Id="CraftInstallDirInfo" Value="可直接输入 PhotoXi 的安装路径，或点击“浏览”选择文件夹。" />
+  <String Id="CraftInstallFolder" Value="安装目录" />
+  <String Id="CraftBrowse" Value="浏览(&amp;B)…" />
+  <String Id="CraftDiskSpace" Value="磁盘空间(&amp;D)…" />
+  <String Id="CraftNext" Value="下一步(&amp;N)" />
+  <String Id="CraftInstall" Value="安装(&amp;I)" />
+  <String Id="CraftCancel" Value="取消(&amp;C)" />
+  <String Id="CraftUserScopeConflict" Value="当前账户已安装 PhotoXi。请选择“仅为我”来更新，或先卸载该版本再更改安装范围。" />
+  <String Id="CraftMachineScopeConflict" Value="此电脑已为所有用户安装 PhotoXi。请选择“所有用户”来更新，或先卸载该版本再更改安装范围。" />
+  <String Id="CraftDesktopShortcutLabel" Value="创建桌面快捷方式" />
+
+  <!-- Keep the PhotoXi header and start the body directly with the instructions. -->
+  <UI Dialog="WelcomeDlg" Control="Bitmap" Height="44" />
+  <UI Dialog="WelcomeDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="WelcomeDlg" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="ExitDialog" Control="Bitmap" Height="44" />
+  <UI Dialog="ExitDialog" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ExitDialog" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Bitmap" Height="44" />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="PrepareDlg" Control="Bitmap" Height="44" />
+  <UI Dialog="PrepareDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="PrepareDlg" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="ResumeDlg" Control="Bitmap" Height="44" />
+  <UI Dialog="ResumeDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ResumeDlg" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="FatalError" Control="Bitmap" Height="44" />
+  <UI Dialog="FatalError" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="FatalError" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="UserExit" Control="Bitmap" Height="44" />
+  <UI Dialog="UserExit" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="UserExit" Control="Description" X="18" Y="58" Width="334" Height="32" />
+  <UI Dialog="WelcomeDlg" Control="PatchDescription" X="18" Y="58" Width="334" Height="36" />
+  <UI Dialog="ExitDialog" Control="OptionalText" X="18" Y="96" Width="334" Height="28" />
+  <UI Dialog="ExitDialog" Control="OptionalCheckBox" X="18" Y="132" Width="334" Height="20" />
+  <UI Dialog="PrepareDlg" Control="ActionText" X="18" Y="104" Width="334" Height="17" />
+  <UI Dialog="PrepareDlg" Control="ActionData" X="18" Y="128" Width="334" Height="34" />
+
+  <!-- Keep the native browse, disk cost, progress and maintenance controls in the dialog body. -->
+  <UI Dialog="LicenseAgreementDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="LicenseAgreementDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="InstallDirDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="InstallDirDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="BrowseDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="BrowseDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="DiskCostDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="DiskCostDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="FilesInUse" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="FilesInUse" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="MsiRMFilesInUse" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="MsiRMFilesInUse" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="OutOfRbDiskDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="OutOfRbDiskDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="OutOfDiskDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="OutOfDiskDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="MaintenanceTypeDlg" Control="Title" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="MaintenanceTypeDlg" Control="Description" X="18" Y="58" Width="334" Height="19" />
+  <UI Dialog="VerifyReadyDlg" Control="InstallTitle" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="VerifyReadyDlg" Control="InstallText" X="18" Y="58" Width="334" Height="62" />
+  <UI Dialog="ProgressDlg" Control="TitleInstalling" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ProgressDlg" Control="TextInstalling" X="18" Y="58" Width="334" Height="26" />
+  <UI Dialog="VerifyReadyDlg" Control="ChangeTitle" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="VerifyReadyDlg" Control="ChangeText" X="18" Y="58" Width="334" Height="62" />
+  <UI Dialog="ProgressDlg" Control="TitleChanging" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ProgressDlg" Control="TextChanging" X="18" Y="58" Width="334" Height="26" />
+  <UI Dialog="VerifyReadyDlg" Control="RepairTitle" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="VerifyReadyDlg" Control="RepairText" X="18" Y="58" Width="334" Height="62" />
+  <UI Dialog="ProgressDlg" Control="TitleRepairing" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ProgressDlg" Control="TextRepairing" X="18" Y="58" Width="334" Height="26" />
+  <UI Dialog="VerifyReadyDlg" Control="RemoveTitle" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="VerifyReadyDlg" Control="RemoveText" X="18" Y="58" Width="334" Height="62" />
+  <UI Dialog="ProgressDlg" Control="TitleRemoving" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ProgressDlg" Control="TextRemoving" X="18" Y="58" Width="334" Height="26" />
+  <UI Dialog="VerifyReadyDlg" Control="UpdateTitle" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="VerifyReadyDlg" Control="UpdateText" X="18" Y="58" Width="334" Height="62" />
+  <UI Dialog="ProgressDlg" Control="TitleUpdating" X="18" Y="52" Width="0" Height="0" Text=" " />
+  <UI Dialog="ProgressDlg" Control="TextUpdating" X="18" Y="58" Width="334" Height="26" />
+  <UI Dialog="ProgressDlg" Control="StatusLabel" X="18" Y="96" />
+  <UI Dialog="ProgressDlg" Control="ActionText" X="67" Y="96" Width="285" />
+  <UI Dialog="ProgressDlg" Control="ProgressBar" X="18" Y="111" Width="334" />
+
+  <UI Dialog="LicenseAgreementDlg" Control="LicenseText" X="18" Y="84" Width="334" Height="116" />
+  <UI Dialog="LicenseAgreementDlg" Control="LicenseAcceptedCheckBox" X="18" Width="334" />
+  <UI Dialog="InstallDirDlg" Control="FolderLabel" X="18" Y="91" Width="334" Height="17" />
+  <UI Dialog="InstallDirDlg" Control="Folder" X="18" Y="113" Width="334" />
+  <UI Dialog="InstallDirDlg" Control="ChangeFolder" X="18" Y="139" />
+  <UI Dialog="BrowseDlg" Control="ComboLabel" X="18" Y="86" Width="46" Height="14" />
+  <UI Dialog="BrowseDlg" Control="DirectoryCombo" X="67" Y="83" Width="227" />
+  <UI Dialog="BrowseDlg" Control="WixUI_Bmp_Up" X="303" Y="83" />
+  <UI Dialog="BrowseDlg" Control="NewFolder" X="332" Y="83" />
+  <UI Dialog="BrowseDlg" Control="DirectoryList" X="18" Y="109" Width="334" Height="78" />
+  <UI Dialog="BrowseDlg" Control="PathLabel" X="18" Y="191" Width="334" Height="14" />
+  <UI Dialog="BrowseDlg" Control="PathEdit" X="18" Y="207" Width="334" />
+  <UI Dialog="DiskCostDlg" Control="Text" X="18" Y="82" Width="334" Height="22" Text="查看各磁盘的可用空间及本次安装所需空间。" />
+  <UI Dialog="DiskCostDlg" Control="VolumeList" X="18" Y="109" Width="334" Height="111" />
+  <UI Dialog="FilesInUse" Control="Text" X="18" Y="82" Width="334" Height="29" />
+  <UI Dialog="FilesInUse" Control="List" X="18" Y="117" Width="334" Height="103" />
+  <UI Dialog="MsiRMFilesInUse" Control="Text" X="18" Y="82" Width="334" Height="30" />
+  <UI Dialog="MsiRMFilesInUse" Control="List" X="18" Y="117" Width="334" Height="65" />
+  <UI Dialog="MsiRMFilesInUse" Control="ShutdownOption" X="24" Y="188" Width="322" Height="44" />
+  <UI Dialog="OutOfRbDiskDlg" Control="Text" X="18" Y="82" Width="334" Height="61" />
+  <UI Dialog="OutOfRbDiskDlg" Control="VolumeList" X="18" Y="150" Width="334" Height="70" />
+  <UI Dialog="OutOfDiskDlg" Control="Text" X="18" Y="82" Width="334" Height="42" />
+  <UI Dialog="OutOfDiskDlg" Control="VolumeList" X="18" Y="130" Width="334" Height="90" />
+  <UI Dialog="MaintenanceTypeDlg" Control="ChangeButton" X="18" Y="83" Width="84" />
+  <UI Dialog="MaintenanceTypeDlg" Control="ChangeText" X="18" Y="103" Width="334" Height="17" />
+  <UI Dialog="MaintenanceTypeDlg" Control="ChangeDisabledText" X="18" Y="103" Width="334" Height="17" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RepairButton" X="18" Y="128" Width="84" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RepairText" X="18" Y="148" Width="334" Height="26" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RepairDisabledText" X="18" Y="148" Width="334" Height="26" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RemoveButton" X="18" Y="180" Width="84" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RemoveText" X="18" Y="200" Width="334" Height="18" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RemoveDisabledText" X="18" Y="200" Width="334" Height="18" />
+
+  <!-- Leave space between Back and the primary action. -->
+  <UI Dialog="WelcomeDlg" Control="Back" X="172" />
+  <UI Dialog="ExitDialog" Control="Back" X="172" />
+  <UI Dialog="FatalError" Control="Back" X="172" />
+  <UI Dialog="PrepareDlg" Control="Back" X="172" />
+  <UI Dialog="UserExit" Control="Back" X="172" />
+  <UI Dialog="ProgressDlg" Control="Back" X="172" />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Back" X="172" />
+  <UI Dialog="MaintenanceTypeDlg" Control="Back" X="172" />
+  <UI Dialog="InstallDirDlg" Control="Back" X="172" />
+  <UI Dialog="LicenseAgreementDlg" Control="Back" X="172" />
+  <UI Dialog="VerifyReadyDlg" Control="Back" X="148" />
+  <UI Dialog="ResumeDlg" Control="Back" X="148" />
+
+  <!-- Keep the native icons and use a full margin below multi-line alerts. -->
+  <UI Dialog="WaitForCostingDlg" Height="94" />
+  <UI Dialog="WaitForCostingDlg" Control="Text" X="48" Y="15" Width="194" Height="40" />
+  <UI Dialog="WaitForCostingDlg" Control="Return" Y="66" />
+  <UI Dialog="InvalidDirDlg" Height="94" />
+  <UI Dialog="InvalidDirDlg" Control="Text" X="48" Y="15" Width="194" Height="40" />
+  <UI Dialog="InvalidDirDlg" Control="OK" Y="66" />
+  <UI Dialog="CancelDlg" Height="94" />
+  <UI Dialog="CancelDlg" Control="Text" X="48" Y="15" Width="194" Height="40" />
+  <UI Dialog="CancelDlg" Control="No" Y="66" />
+  <UI Dialog="CancelDlg" Control="Yes" Y="66" />
+  <UI Dialog="ErrorDlg" Height="116" />
+  <UI Dialog="ErrorDlg" Control="ErrorText" Height="67" />
+  <UI Dialog="ErrorDlg" Control="Y" Y="90" />
+  <UI Dialog="ErrorDlg" Control="A" Y="90" />
+  <UI Dialog="ErrorDlg" Control="C" Y="90" />
+  <UI Dialog="ErrorDlg" Control="I" Y="90" />
+  <UI Dialog="ErrorDlg" Control="N" Y="90" />
+  <UI Dialog="ErrorDlg" Control="O" Y="90" />
+  <UI Dialog="ErrorDlg" Control="R" Y="90" />
+</WixLocalization>

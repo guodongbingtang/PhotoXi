@@ -1,0 +1,86 @@
+[package]
+name = "photocraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "photoxi"
+description = "PhotoXi: an open-source, native image editor"
+build = "build.rs"
+
+[[bin]]
+name = "photoxi"
+path = "src/main.rs"
+
+[features]
+# Open HEIC/HEIF photos (the optional craft-heif crate). Not default so distributors choose
+# it; official builds (CI, packaging/, release) build with `--features heif`.
+heif = ["photocraft-codecs/heif"]
+
+[lints]
+workspace = true
+
+[dependencies]
+photocraft-doc = { workspace = true }
+photocraft-color = { workspace = true }
+photocraft-raster = { workspace = true }
+photocraft-geom = { workspace = true }
+photocraft-compose = { workspace = true }
+photocraft-engine = { workspace = true }
+photocraft-codecs = { workspace = true }
+photocraft-io = { workspace = true }
+photocraft-format = { workspace = true }
+photocraft-automation = { workspace = true }
+photocraft-ui-egui = { workspace = true }
+# Pen tablet input through Windows Ink and WinTab.
+craft-tablet = { workspace = true }
+# The framework facade: `craft::host` (Wake, window services), `craft::menu` (the macOS menu bar)
+# and `craft::automation` (the control server, the agent link and the launcher's agents switch);
+# `craft::platform::trash` for RAW Develop's Done (raws marked for deletion).
+craft = { workspace = true, features = ["ui", "menu", "automation-agents", "control-agents", "platform-trash"] }
+craft-nightly = { workspace = true }
+eframe = { workspace = true, features = ["wgpu", "accesskit", "persistence", "clipboard"] }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+blake3 = { version = "1.8", default-features = false, features = ["pure"] }
+chrono = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = "=3.27.0"
+craft-xml = { workspace = true }
+craft-update = { workspace = true }
+rfd = { workspace = true }
+arboard = "3.7"
+open = "5"
+# Reads the saved window layout (eframe persistence) to drop values that would abort startup.
+ron = "0.12"
+# Background release checks; HTTPS with Rust TLS, no async runtime.
+
+[target.'cfg(windows)'.dependencies]
+# The process allocator on Windows (main.rs): the system heap's alloc and free were about 14 % of the UI
+# thread in a frame (#15493). MIT.
+mimalloc = { version = "0.1", default-features = false }
+# The displays and the ICC profile Windows uses for each (monitor_profile.rs), without a script host.
+craft-win32 = { workspace = true }
+
+# Safe Win32 wrappers on Windows: the pointer position for file drops (`cursor.rs`,
+# GetCursorPos), the custom title bar (`window_frame.rs`, window styles), and the GPU vendor
+# preflight (`gpu_startup.rs`, DXGI). No dependencies of its own; review the diff before bumping.
+[target.'cfg(target_os = "windows")'.dependencies]
+# Safe Windows screen-capture bindings; Linux uses the pure-Rust X11 client/portal.
+xcap = "=0.9.8"
+winsafe = { version = "=0.0.29", default-features = false, features = ["user", "shell", "dxgi", "dwm", "gdi"] }
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06"] }
+
+
+[build-dependencies]
+# Icon + VERSIONINFO for photocraft.exe; build.rs only uses it when targeting Windows.
+winresource = "0.1"
+
+[dev-dependencies]
+# Opt-in native save-back acceptance transports embedded sources through engine JSON.
+base64 = "=0.22.1"
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot", "eframe"] }

@@ -1,0 +1,37 @@
+[package]
+name = "craft-imaging"
+description = "Raster image editing and layer style controls for Craft apps."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/storytold/craft-libs"
+autotests = false
+
+[lib]
+test = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+suite = ["screen-testing", "craft-ui/suite"]
+default = []
+ui = ["craft-color-ui/ui", "dep:serde_json", "dep:craft-behavior", "dep:craft-develop-model", "dep:craft-keymap", "dep:craft-ui", "dep:egui", "dep:kurbo"]
+screen-testing = ["ui", "craft-ui/testing"]
+
+[dependencies]
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-color = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-color-ui = { path = "../craft-color-ui" }
+craft-develop-model = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+craft-naming = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d" }
+craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "5645472602bd6021c93542c3706c83d58ee1795d", optional = true }
+egui = { version = "0.37", default-features = false, optional = true }
+kurbo = { version = "0.13", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }

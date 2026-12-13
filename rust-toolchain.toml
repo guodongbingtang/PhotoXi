@@ -1,0 +1,4 @@
+# The Windows launcher and packager use stable Rust. Use the MSVC toolchain on Windows.
+[toolchain]
+channel = "stable"
+components = ["clippy", "rustfmt"]
